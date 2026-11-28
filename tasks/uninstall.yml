@@ -43,6 +43,7 @@
               {{ promtail_container_network }}
           register: promtail_network_deletion_result
           changed_when: promtail_container_network in promtail_network_deletion_result.stdout
+          failed_when: promtail_network_deletion_result.rc != 0 and 'not found' not in promtail_network_deletion_result.stderr
 
     - name: Ensure Promtail path does not exist
       ansible.builtin.file:
