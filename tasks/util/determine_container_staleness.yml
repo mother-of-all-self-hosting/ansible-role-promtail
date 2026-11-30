@@ -59,6 +59,7 @@
       loop:
         - "{{ promtail_base_path }}/env"
         - "{{ promtail_base_path }}/labels"
+        - "{{ promtail_config_path }}/config.yml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ promtail_identifier }}.service"
 
 - name: Determine whether Promtail container is stale
