@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -57,6 +57,10 @@ Promtail only reads log files and ships them to a Loki, and none of that is obse
 - the role's rendered configuration reached the running process, asserted on values that the stock image's fallback configuration cannot produce
 - Promtail discovered the seeded log file as a ready scrape target
 - **the seeded line arrives at Loki**, retrieved through Loki's query API under the job label this scenario configured
+
+### `default-stale-container`
+
+Tests that Promtail is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
