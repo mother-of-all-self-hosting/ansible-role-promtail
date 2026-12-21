@@ -43,6 +43,8 @@
     - { "old": "promtail_container_additional_mounts_auto", "new": "promtail_container_additional_volumes_auto" }
     - { "old": "promtail_container_additional_mounts_custom", "new": "promtail_container_additional_volumes_custom" }
     - { "old": "promtail_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "promtail_http_header_xss_protection", "new": "<removed> (deprecated; use promtail_http_header_content_security_policy instead)" }
+    - { "old": "promtail_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report renamed settings
   ansible.builtin.fail:
