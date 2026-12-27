@@ -132,7 +132,7 @@ promtail_container_labels_traefik_additional_response_headers_auto: |
     | combine ({'X-Content-Type-Options': promtail_http_header_content_type_options} if promtail_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': promtail_http_header_content_security_policy} if promtail_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': promtail_http_header_permissions_policy} if promtail_http_header_permissions_policy else {})
-    | combine ({'Strict-Transport-Security': promtail_http_header_strict_transport_security} if promtail_http_header_strict_transport_security and promtail_container_labels_traefik_tls else {})
+    | combine ({'Strict-Transport-Security': promtail_http_header_strict_transport_security} if promtail_http_header_strict_transport_security and promtail_container_labels_traefik_api_traefik_tls else {})
   }}
 promtail_container_labels_traefik_additional_response_headers_custom: {}
 

@@ -39,6 +39,20 @@ traefik.http.middlewares.{{ promtail_identifier }}-api-redirect-root-path.redire
 traefik.http.middlewares.{{ promtail_identifier }}-api-strip-prefix.stripprefix.prefixes={{ promtail_container_labels_traefik_api_path_prefix }}
 {% set middlewares = middlewares + [promtail_identifier + '-api-strip-prefix@docker'] %}
 
+{% if promtail_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
+{% for name, value in promtail_container_labels_traefik_additional_request_headers.items() %}
+traefik.http.middlewares.{{ promtail_identifier }}-api-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [promtail_identifier + '-api-add-request-headers'] %}
+{% endif %}
+
+{% if promtail_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
+{% for name, value in promtail_container_labels_traefik_additional_response_headers.items() %}
+traefik.http.middlewares.{{ promtail_identifier }}-api-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [promtail_identifier + '-api-add-response-headers'] %}
+{% endif %}
+
 traefik.http.routers.{{ promtail_identifier }}-api.rule={{ promtail_container_labels_traefik_api_traefik_rule }}
 
 {% if middlewares | length > 0 %}
