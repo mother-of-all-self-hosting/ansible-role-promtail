@@ -88,14 +88,17 @@ To work around it, you may wish to adjust `promtail_varlog_scraper_config_labels
 
 Besides the predefined scrapers described above, you can also define your own additional ones with the help of these variables:
 
-- `promtail_container_additional_mounts_custom`, to mount additional paths into the Promtail container
+- `promtail_container_additional_volumes_custom`, to mount additional paths into the Promtail container
 - `promtail_config_scrape_configs_custom`, to inject additional jobs into Promtail's `scrape_configs` configuration. See `promtail_journald_scraper_config` and `promtail_varlog_scraper_config` for an example
 
 Here's an example for scraping some hypothethical SSH logs stored somewhere:
 
 ```yml
-promtail_container_additional_mounts_custom:
-  - "type=bind,source=</path/to/ssh/logs>,target=/data/ssh,readonly"
+promtail_container_additional_volumes_custom:
+  - type: bind
+    src: /path/to/ssh/logs
+    dst: /data/ssh
+    options: readonly
 
 promtail_config_scrape_configs_custom:
   - job_name: ssh

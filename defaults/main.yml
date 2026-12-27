@@ -314,8 +314,14 @@ promtail_journald_scraper_host_path: /var/log/journal
 promtail_journald_scraper_in_container_path: /journal
 
 promtail_journald_scraper_container_additional_volumes:
-  - "type=bind,source={{ promtail_journald_scraper_host_path }},target={{ promtail_journald_scraper_in_container_path }},ro"
-  - "type=bind,source=/etc/machine-id,target=/etc/machine-id,ro"
+  - type: bind
+    src: "{{ promtail_journald_scraper_host_path }}"
+    dst: "{{ promtail_journald_scraper_in_container_path }}"
+    options: readonly
+  - type: bind
+    src: /etc/machine-id
+    dst: /etc/machine-id
+    options: readonly
 
 promtail_journald_scraper_config_journal_json: false
 promtail_journald_scraper_config_journal_max_age: 12h
@@ -377,7 +383,10 @@ promtail_varlog_scraper_host_path: /var/log
 promtail_varlog_scraper_in_container_path: /varlog
 
 promtail_varlog_scraper_container_additional_volumes:
-  - "type=bind,source={{ promtail_varlog_scraper_host_path }},target={{ promtail_varlog_scraper_in_container_path }},ro"
+  - type: bind
+    src: "{{ promtail_varlog_scraper_host_path }}"
+    dst: "{{ promtail_varlog_scraper_in_container_path }}"
+    options: readonly
 
 promtail_varlog_scraper_config_labels_path: "{{ promtail_varlog_scraper_in_container_path }}{{ promtail_varlog_scraper_config_labels_path_suffix }}"
 promtail_varlog_scraper_config_labels_path_suffix: /**/*log

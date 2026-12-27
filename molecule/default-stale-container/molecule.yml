@@ -109,7 +109,10 @@ provisioner:
 
         # Gives the container the seeded log file to read.
         promtail_container_additional_volumes_custom:
-          - "type=bind,source={{ promtail_molecule_log_host_path }},target={{ promtail_molecule_log_in_container_path }},ro"
+          - type: bind
+            src: "{{ promtail_molecule_log_host_path }}"
+            dst: "{{ promtail_molecule_log_in_container_path }}"
+            options: readonly
 
         promtail_config_clients_custom:
           - url: "http://{{ promtail_molecule_loki_container_name }}:3100/loki/api/v1/push"
