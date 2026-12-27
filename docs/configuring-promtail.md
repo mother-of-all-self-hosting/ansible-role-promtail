@@ -103,10 +103,9 @@ promtail_container_additional_volumes_custom:
 promtail_config_scrape_configs_custom:
   - job_name: ssh
     static_configs:
-    - localhost
-      __path__: /data/ssh
-      labels:
-        job: ssh
+      - labels:
+          __path__: /data/ssh/*log
+          job: ssh
 ```
 
 ##### Scraping syslog
