@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 # Promtail Ansible role
 
 >[!WARNING]
-> Promtail has reached end-of-life status on March 2, 2026. If you are currently using Promtail, you should plan your [migration to Alloy](https://grafana.com/docs/loki/latest/setup/migrate/migrate-to-alloy/).
+> Promtail has reached end-of-life status on March 2, 2026. If you are currently using Promtail, you should plan your [migration to Alloy](https://grafana.com/docs/loki/latest/setup/migrate/migrate-to-alloy/). If you are looking for an Ansible role for Alloy, you can check out [ansible-role-alloy](https://github.com/mother-of-all-self-hosting/ansible-role-alloy) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
 
 This is an [Ansible](https://www.ansible.com/) role which installs [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
